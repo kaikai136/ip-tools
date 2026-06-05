@@ -1,6 +1,6 @@
 [package]
 name = "ip-diagnostic-tool"
-version = "0.1.5"
+version = "0.1.6"
 description = "运维工具"
 authors = ["you"]
 license = ""
