@@ -113,6 +113,12 @@ function App() {
         ? `将对 ${selectedTargetIp} 执行端口探测。`
         : '请先选中一个 IP。'
       : '将对 1-254 主机执行在线探测。';
+  const hasActiveToolModal =
+    isPortScannerModalOpen ||
+    isPingModalOpen ||
+    isSubnetModalOpen ||
+    isPasswordModalOpen ||
+    isAuthenticatorModalOpen;
 
   useEffect(() => {
     let isMounted = true;
@@ -255,56 +261,6 @@ function App() {
 
   return (
     <div className="app">
-      <header className="hero panel">
-        <div className="hero-copy">
-          <div className="hero-title-row">
-            <h1>运维工具</h1>
-            <div className="hero-meta">
-              <button
-                type="button"
-                className="hero-badge hero-action-btn"
-                onClick={() => setIsAuthenticatorModalOpen(true)}
-              >
-                <span>工具扩展</span>
-                <strong>双因子认证</strong>
-              </button>
-              <button
-                type="button"
-                className="hero-badge hero-action-btn"
-                onClick={() => setIsPortScannerModalOpen(true)}
-              >
-                <span>网络检测</span>
-                <strong>端口探测</strong>
-              </button>
-              <button
-                type="button"
-                className="hero-badge hero-action-btn"
-                onClick={() => setIsPingModalOpen(true)}
-              >
-                <span>网络检测</span>
-                <strong>Ping 工具</strong>
-              </button>
-              <button
-                type="button"
-                className="hero-badge hero-action-btn"
-                onClick={() => setIsSubnetModalOpen(true)}
-              >
-                <span>网络工具</span>
-                <strong>IPv4 子网划分</strong>
-              </button>
-              <button
-                type="button"
-                className="hero-badge hero-action-btn"
-                onClick={() => setIsPasswordModalOpen(true)}
-              >
-                <span>工具扩展</span>
-                <strong>密码生成器</strong>
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
       <ErrorMessage error={error} onDismiss={() => setError(null)} />
       <PortScannerModal
         isOpen={isPortScannerModalOpen}
@@ -330,6 +286,98 @@ function App() {
       />
 
       <div className="dashboard-layout">
+        <aside className="panel app-sidebar" aria-label="功能菜单">
+          <nav className="tool-nav">
+            <div className="tool-nav-group">
+              <span className="tool-nav-heading">网络检测</span>
+              <button
+                type="button"
+                className={`tool-nav-item ${hasActiveToolModal ? '' : 'is-active'}`}
+              >
+                <span className="tool-nav-icon">IP</span>
+                <span className="tool-nav-copy">
+                  <strong>IP 探活</strong>
+                  <small>1-254 主机在线探测</small>
+                </span>
+              </button>
+              <button
+                type="button"
+                className={`tool-nav-item ${isPortScannerModalOpen ? 'is-active' : ''}`}
+                onClick={() => setIsPortScannerModalOpen(true)}
+              >
+                <span className="tool-nav-icon">PT</span>
+                <span className="tool-nav-copy">
+                  <strong>端口探测</strong>
+                  <small>{selectedTargetIp ?? '请先选择 IP'}</small>
+                </span>
+              </button>
+              <button
+                type="button"
+                className={`tool-nav-item ${isPingModalOpen ? 'is-active' : ''}`}
+                onClick={() => setIsPingModalOpen(true)}
+              >
+                <span className="tool-nav-icon">PG</span>
+                <span className="tool-nav-copy">
+                  <strong>Ping 工具</strong>
+                  <small>连通性测试</small>
+                </span>
+              </button>
+            </div>
+
+            <div className="tool-nav-group">
+              <span className="tool-nav-heading">网络工具</span>
+              <button
+                type="button"
+                className={`tool-nav-item ${isSubnetModalOpen ? 'is-active' : ''}`}
+                onClick={() => setIsSubnetModalOpen(true)}
+              >
+                <span className="tool-nav-icon">SN</span>
+                <span className="tool-nav-copy">
+                  <strong>IPv4 子网划分</strong>
+                  <small>地址规划与拆分</small>
+                </span>
+              </button>
+            </div>
+
+            <div className="tool-nav-group">
+              <span className="tool-nav-heading">工具扩展</span>
+              <button
+                type="button"
+                className={`tool-nav-item ${isAuthenticatorModalOpen ? 'is-active' : ''}`}
+                onClick={() => setIsAuthenticatorModalOpen(true)}
+              >
+                <span className="tool-nav-icon">2F</span>
+                <span className="tool-nav-copy">
+                  <strong>双因子认证</strong>
+                  <small>TOTP 动态口令</small>
+                </span>
+              </button>
+              <button
+                type="button"
+                className={`tool-nav-item ${isPasswordModalOpen ? 'is-active' : ''}`}
+                onClick={() => setIsPasswordModalOpen(true)}
+              >
+                <span className="tool-nav-icon">PW</span>
+                <span className="tool-nav-copy">
+                  <strong>密码生成器</strong>
+                  <small>生成与历史记录</small>
+                </span>
+              </button>
+            </div>
+          </nav>
+
+          <div className="sidebar-info" aria-live="polite">
+            <div>
+              <span>本机 IP</span>
+              <strong>{localIp || '获取中'}</strong>
+            </div>
+            <div>
+              <span>选中 IP</span>
+              <strong>{selectedTargetIp ?? '未选择'}</strong>
+            </div>
+          </div>
+        </aside>
+
         <div className="results-layout">
           <section className="panel grid-panel">
             <div className="grid-toolbar">

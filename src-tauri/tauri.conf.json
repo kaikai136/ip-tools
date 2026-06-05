@@ -8,7 +8,7 @@
   },
   "package": {
     "productName": "运维工具",
-    "version": "0.1.5"
+    "version": "0.1.6"
   },
   "tauri": {
     "allowlist": {
@@ -45,12 +45,14 @@
       {
         "center": true,
         "fullscreen": false,
-        "resizable": true,
+        "resizable": false,
         "title": "运维工具",
-        "width": 880,
-        "height": 720,
-        "minWidth": 780,
-        "minHeight": 680
+        "width": 1100,
+        "height": 790,
+        "minWidth": 1100,
+        "minHeight": 790,
+        "maxWidth": 1100,
+        "maxHeight": 790
       }
     ]
   }
