@@ -8,6 +8,12 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+django-vue/frontend/node_modules
+django-vue/frontend/dist
+django-vue/backend/.venv
+django-vue/backend/db.sqlite3
+django-vue/backend/**/__pycache__/
+django-vue/*.log
 dist
 dist-ssr
 *.local
