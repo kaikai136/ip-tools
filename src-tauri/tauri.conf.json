@@ -8,7 +8,7 @@
   },
   "package": {
     "productName": "运维工具",
-    "version": "0.1.6"
+    "version": "0.1.7"
   },
   "tauri": {
     "allowlist": {
@@ -29,6 +29,7 @@
       ],
       "windows": {
         "nsis": {
+          "installerIcon": "icons/icon.ico",
           "template": "./windows/installer.nsi"
         },
         "wix": {

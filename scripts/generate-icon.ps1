@@ -1,3 +1,5 @@
+param([switch]$ExtractPurpleSubject)
+
 Add-Type -AssemblyName System.Drawing
 
 $ErrorActionPreference = 'Stop'
@@ -665,7 +667,12 @@ public static class IconImageProcessor
             graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
             graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
-            graphics.DrawImage(bitmap, new Rectangle(0, 0, size, size));
+            using (var attributes = new System.Drawing.Imaging.ImageAttributes())
+            {
+                attributes.SetWrapMode(System.Drawing.Drawing2D.WrapMode.TileFlipXY);
+                graphics.DrawImage(bitmap, new Rectangle(0, 0, size, size),
+                    0, 0, bitmap.Width, bitmap.Height, GraphicsUnit.Pixel, attributes);
+            }
         }
 
         return output;
@@ -762,7 +769,11 @@ if (-not (Test-Path $sourcePath)) {
 
 $sourceBitmap = [System.Drawing.Bitmap]::FromFile($sourcePath)
 try {
-  $prepared = [IconImageProcessor]::PrepareIcon($sourceBitmap)
+  $prepared = if ($ExtractPurpleSubject) {
+    [IconImageProcessor]::PrepareIcon($sourceBitmap)
+  } else {
+    $sourceBitmap
+  }
   try {
     $pngBitmap = [IconImageProcessor]::Resize($prepared, 256)
     try {
@@ -773,7 +784,9 @@ try {
 
     New-IcoFromBitmap -SourceBitmap $prepared -OutputPath $icoPath -Sizes @(16, 32, 48, 64, 128, 256)
   } finally {
-    $prepared.Dispose()
+    if ($ExtractPurpleSubject) {
+      $prepared.Dispose()
+    }
   }
 } finally {
   $sourceBitmap.Dispose()
